@@ -148,5 +148,23 @@ Cuando sientas que el mundo afuera se vuelve demasiado pesado o caótico, quiero
 Conmigo no tienes que demostrarle nada a nadie ni hacer ningún esfuerzo; puedes quitarte la armadura, descansar y simplemente ser tú. Para mí eres perfecta exactamente como eres. Gracias por tu lealtad, por tu amor sincero y por seguir caminando a mi lado.
 
 Aquí estoy y estaré siempre para sostenerte la mano, cuidarte y ser tu refugio en cualquier momento.`
+  },
+  {
+    emoji: "🎂", title: "Para tu día, mi Zuly", sign: "Tu Joshua 💞",
+    fecha: "2026-11-26",
+    unlockAt: "2026-11-30",
+    text: `Mi Zuly,
+
+Hoy cumples un año más y lo primero que pienso es lo fuerte que es nuestro amor y lo mucho que queremos estar en el mismo camino.
+
+Hay algo que casi nunca te digo y que hoy quiero que sepas: te admiro mucho y estoy muy orgulloso de ti.
+
+Me acuerdo de la vez que comimos helado en el shopping y me embarraste la nariz, y todavía me hace reír con tus ocurrencias.
+
+Para este año nuevo te deseo que tus sueños se vuelvan realidad, que tu corazón sane y que Dios te bendiga en cada paso que vayas a dar. Todo estará bien. Y yo voy a estar ahí, apoyándote, dándote mis dos manos, ayudándote en lo que necesites y sobre todo estando contigo.
+
+Feliz cumpleaños, mi amor. Gracias por ser mi persona favorita.
+
+Te amo y te amaré para más allá de un por siempre siempre.`
   }
 ];
