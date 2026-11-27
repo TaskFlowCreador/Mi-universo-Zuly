@@ -1,0 +1,12 @@
+{
+  "name": "zuly-css-build",
+  "private": true,
+  "description": "Genera css/tailwind.css (solo las clases que la página usa). Ver README.",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i input.css -o ../../css/tailwind.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i input.css -o ../../css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

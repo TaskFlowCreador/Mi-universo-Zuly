@@ -1,0 +1,64 @@
+/* Contador "nuestro tiempo juntos" y avisos de fechas especiales (aniversario, cumpleaños, mesiversario).
+   Las fechas se ajustan en data/config.js */
+(function (Z) {
+  const cfg = window.ZULY_CONFIG;
+  const START = new Date(cfg.empezamos);
+
+  function initCounter() {
+    const d = Z.$('counter-days'), h = Z.$('counter-hours'), m = Z.$('counter-minutes'), s = Z.$('counter-seconds');
+    const foot = Z.$('counter-foot');
+    if (foot) foot.textContent = `desde el ${START.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ de (\d{4})$/, ' del $1')}, y contando...`;
+    const tickCounter = () => {
+      const diff = Math.max(0, Date.now() - START.getTime());
+      d.textContent = Math.floor(diff / 86400000).toLocaleString('es-ES');
+      h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    };
+    tickCounter();
+    setInterval(tickCounter, 1000);
+  }
+
+  // Cada día "30" (el día en que empezaron) es un mes cumplido. Si el mes no tiene ese día
+  // (febrero), se celebra el 2 de marzo.
+  const monthsSince = (y, m) => (y - cfg.inicioAnio) * 12 + (m - cfg.inicioMes);
+
+  function getInfo(date) {
+    const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+    const D = START.getDate();
+    const isMonthday = d === D && !(D > 28 && m === 1);
+    const marchCatchUp = D > 28 && m === 2 && d === 2;
+    if (m === START.getMonth() && d === D) return { type: 'aniversario', months: monthsSince(y, m) };
+    if (m === cfg.cumpleZuly.mes && d === cfg.cumpleZuly.dia) return { type: 'cumple-zuly', months: isMonthday ? monthsSince(y, m) : null };
+    if (m === cfg.cumpleJoshua.mes && d === cfg.cumpleJoshua.dia) return { type: 'cumple-joshua' };
+    if (isMonthday) return { type: 'mesiversario', months: monthsSince(y, m) };
+    if (marchCatchUp) return { type: 'mesiversario', months: monthsSince(y, 1) };
+    return null;
+  }
+
+  function showBanner() {
+    const info = getInfo(new Date());
+    if (!info) return;
+    const start = START.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) + ' del ' + START.getFullYear();
+    const messages = {
+      'aniversario': { emoji: '💍', text: `¡Feliz aniversario, mi Zuly! Hoy cumplimos ${info.months} meses juntos, contados uno por uno desde el ${start}. Te amo.` },
+      'cumple-zuly': { emoji: '🎂', text: '¡Feliz cumpleaños, mi Zuly! Hoy es tu día, mi amor. Que se cumplan todos tus sueños. Te amo con todo mi corazón.' + (info.months ? ` Y hoy, además, cumplimos ${info.months} meses juntos. 💗` : '') },
+      'cumple-joshua': { emoji: '🎉', text: 'Hoy es el cumpleaños de tu Joshua, y no hay mejor manera de celebrarlo que pensando en ti.' },
+      'mesiversario': { emoji: '💗', text: `¡Feliz mes cumplido! Hoy llegamos a los ${info.months} meses juntos.` }
+    };
+    const msg = messages[info.type];
+    const banner = Z.$('special-day-banner');
+    if (!msg || !banner) return;
+    Z.trophies.unlockFlag('fecha');
+    Z.$('special-day-emoji').textContent = msg.emoji;
+    Z.$('special-day-text').textContent = msg.text;
+    banner.classList.remove('hidden');
+    requestAnimationFrame(() => banner.classList.add('show'));
+    Z.fx.rain(5000);
+    const close = () => { banner.classList.remove('show'); setTimeout(() => banner.classList.add('hidden'), 500); };
+    Z.$('btn-close-special-day').addEventListener('click', close, { once: true });
+    setTimeout(close, 9000);
+  }
+
+  Z.special = { initCounter, showBanner, getInfo };
+})(window.Z);
