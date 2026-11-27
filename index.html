@@ -83,6 +83,7 @@
       </div>
     </div>
     <p id="counter-foot" class="hdr-counter-foot text-center text-[10px] italic mt-2" style="color:rgba(255,174,203,0.5)">desde el 30 de septiembre del 2015, y contando...</p>
+    <p id="counter-next" class="hdr-counter-next text-center text-[10px] mt-0.5" style="color:rgba(255,215,168,0.55)"></p>
   </div>
 </header>
 
@@ -137,22 +138,12 @@
         <div class="player-wrap">
           <!-- Reproductor -->
           <div class="np">
-            <div class="count-chip absolute flex items-center gap-1.5 px-3 py-1 rounded-full border" style="top:-12px;right:-12px;background:rgba(255,79,129,0.15);border-color:rgba(255,79,129,0.3)">
-              <span class="w-2 h-2 rounded-full animate-ping" style="background:var(--rosa-soft)"></span>
-              <span id="songs-chip" class="text-[10px] font-semibold uppercase tracking-widest" style="color:var(--rosa-blush)">Nuestras canciones</span>
-            </div>
-
-            <!-- Tira de cartitas (celular). En PC se usa la pestaña "Cartitas". -->
-            <div class="strip-mobile w-full overflow-x-auto pb-1 mt-9 mb-1 cartitas-strip">
-              <div id="letters-strip" class="flex items-center gap-2 w-max px-0.5"></div>
-            </div>
-
             <a id="btn-emergency-contact" href="#" target="_blank" rel="noopener" class="mx-auto mt-1 mb-2 flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border text-[11px] font-bold tracking-wide transition-all hover:scale-105 active:scale-95 w-fit" style="background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.4);color:#25d366">
               <span>📞</span>
               <span>Solo x Emergencia</span>
             </a>
 
-            <div class="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-60 lg:h-60 mt-1 mb-2 select-none group flex-shrink-0">
+            <div class="vinyl-box relative w-48 h-48 sm:w-56 sm:h-56 lg:w-60 lg:h-60 mt-3 mb-2 select-none group flex-shrink-0">
               <div id="vinyl-aura" class="absolute inset-0 rounded-full blur-xl transition-all duration-1000 scale-95" style="background:linear-gradient(to top right,rgba(255,79,129,0.25),rgba(224,50,107,0.25))"></div>
               <div id="vinyl-disc" class="spinning paused-spin w-full h-full rounded-full p-2 shadow-[0_0_40px_rgba(0,0,0,0.8)] relative border border-neutral-800 flex items-center justify-center cursor-pointer transition-all duration-700" style="background:radial-gradient(circle, var(--rosa-glow) 0%, #2a0714 100%)">
                 <div class="absolute inset-4 rounded-full border border-neutral-800/40"></div>
@@ -174,8 +165,11 @@
               </div>
             </div>
 
-            <div class="text-center w-full px-4 select-none">
-              <h3 id="track-title" class="text-base sm:text-lg font-serif font-bold tracking-wide truncate" style="color:var(--rosa-soft)">-</h3>
+            <div class="track-info text-center w-full px-4 select-none">
+              <div class="flex items-center justify-center gap-2 min-w-0">
+                <h3 id="track-title" class="text-base sm:text-lg font-serif font-bold tracking-wide truncate" style="color:var(--rosa-soft)">-</h3>
+                <button id="btn-fav" class="fav-btn flex-shrink-0" aria-label="Marcar como favorita" aria-pressed="false" title="Favorita">♡</button>
+              </div>
               <p id="track-artist" class="text-xs text-white/60 mt-0.5">-</p>
               <p id="track-note" class="hidden text-[11px] italic mt-2 leading-relaxed" style="color:rgba(255,215,168,0.8)"></p>
               <p id="audio-status" class="hidden text-[11px] mt-1.5 px-3 py-1 rounded-full inline-block" style="background:rgba(255,79,129,0.18);color:var(--rosa-blush)"></p>
@@ -189,20 +183,23 @@
             </div>
 
             <div class="flex items-center justify-center gap-1.5 sm:gap-2 mt-4 px-2 py-1.5 rounded-full" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07)">
-              <button id="btn-shuffle" title="Reproducción aleatoria (S)" aria-label="Aleatorio" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-400 hover:text-white active:scale-95 transition-all">
+              <button id="btn-shuffle" title="Reproducción aleatoria (S)" aria-label="Aleatorio" class="ctl-btn w-10 h-10 flex items-center justify-center rounded-full text-gray-400 hover:text-white active:scale-95 transition-all">
                 <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3h4v4h-2V6.41l-3.29 3.3-1.42-1.42L17.59 5H16V3zm4 14v4h-4v-2h1.59l-3.3-3.29 1.42-1.42L20 17.59V16h1zM3 6h5.17l1.66 1.66L8.41 9.17 7.17 8H3V6zm0 12v-2h4.17l7-7L12.75 7.6l-7 7H3v2h5.17l1.41 1.41L8.17 20H3v-2z"/></svg>
               </button>
-              <button id="btn-rewind" title="Anterior (P)" aria-label="Anterior" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-300 hover:text-white hover:bg-white/5 active:scale-95 transition-all">
+              <button id="btn-rewind" title="Anterior (P)" aria-label="Anterior" class="js-prev ctl-btn w-10 h-10 flex items-center justify-center rounded-full text-gray-300 hover:text-white hover:bg-white/5 active:scale-95 transition-all">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
               </button>
-              <button id="btn-play-pause" title="Reproducir / pausar (espacio)" aria-label="Reproducir o pausar" class="p-4 mx-1 rounded-full hover:scale-105 active:scale-95 shadow-lg transition-all" style="background:linear-gradient(to bottom right,var(--rosa-glow),var(--rosa-fuchsia));box-shadow:0 10px 25px -5px rgba(224,50,107,0.5)">
-                <svg id="play-icon" class="w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <svg id="pause-icon" class="w-6 h-6 hidden" fill="white" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              <button id="btn-play-pause" title="Reproducir / pausar (espacio)" aria-label="Reproducir o pausar" class="js-toggle p-4 mx-1 rounded-full hover:scale-105 active:scale-95 shadow-lg transition-all" style="background:linear-gradient(to bottom right,var(--rosa-glow),var(--rosa-fuchsia));box-shadow:0 10px 25px -5px rgba(224,50,107,0.5)">
+                <svg id="play-icon" class="js-ic-play w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pause-icon" class="js-ic-pause w-6 h-6 hidden" fill="white" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
-              <button id="btn-forward" title="Siguiente (N)" aria-label="Siguiente" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-300 hover:text-white hover:bg-white/5 active:scale-95 transition-all">
+              <button id="btn-forward" title="Siguiente (N)" aria-label="Siguiente" class="js-next ctl-btn w-10 h-10 flex items-center justify-center rounded-full text-gray-300 hover:text-white hover:bg-white/5 active:scale-95 transition-all">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg>
               </button>
-              <div class="w-10"></div>
+              <button id="btn-sleep" title="Temporizador para dormir" aria-label="Temporizador para dormir" class="ctl-btn relative w-10 h-10 flex items-center justify-center rounded-full text-gray-400 hover:text-white active:scale-95 transition-all">
+                <span class="text-base leading-none">🌙</span>
+                <span id="sleep-label" class="hidden absolute -top-1 -right-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="background:var(--rosa-glow);color:#fff"></span>
+              </button>
             </div>
 
             <div class="flex items-center gap-2 mt-4 w-full px-2">
@@ -213,33 +210,55 @@
               <input type="range" id="volume-bar" min="0" max="100" value="80" aria-label="Volumen" class="w-full h-1 rounded-lg appearance-none cursor-pointer">
             </div>
 
-            <p class="kbd-hint select-none"><kbd>Espacio</kbd> pausa · <kbd>←</kbd> <kbd>→</kbd> adelantar · <kbd>N</kbd> siguiente · <kbd>P</kbd> anterior · <kbd>M</kbd> silencio</p>
+            <button id="btn-reason" class="reason-btn mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-white tracking-wide active:scale-95 transition-all">
+              <span class="text-lg">💗</span><span>Una razón para amarte</span>
+            </button>
+
+            <p class="kbd-hint select-none"><kbd>Espacio</kbd> pausa · <kbd>←</kbd> <kbd>→</kbd> adelantar · <kbd>N</kbd> siguiente · <kbd>P</kbd> anterior · <kbd>M</kbd> silencio · <kbd>F</kbd> favorita · <kbd>L</kbd> letra grande</p>
           </div>
 
           <!-- Lista de canciones -->
           <div class="pl">
-            <div class="pl-head hidden items-center justify-between px-2 pb-3 select-none">
+            <div class="pl-head flex items-center justify-between px-2 pb-2 select-none">
               <p class="text-xs uppercase tracking-[0.22em] font-semibold" style="color:rgba(255,174,203,0.85)">Nuestras canciones</p>
               <span id="songs-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(255,79,129,0.15);color:var(--rosa-blush)"></span>
             </div>
-            <div id="playlist-container" class="w-full flex flex-col gap-1.5"></div>
+            <div class="pl-tools flex items-center gap-2 px-1 pb-3">
+              <button id="btn-today" class="pl-chip flex-1 min-w-0 truncate" title="La canción que te toca hoy"><span class="chip-star">✦</span> <span id="today-label">Canción de hoy</span></button>
+              <button id="btn-fav-filter" class="pl-chip flex-shrink-0" aria-pressed="false" title="Ver solo mis favoritas">♥ <span id="fav-count">0</span></button>
+            </div>
+            <div id="playlist-container" class="soft-scroll w-full flex flex-col gap-1.5"></div>
           </div>
         </div>
 
         <!-- Letra -->
         <div class="ly relative card">
-          <div class="flex items-center justify-center mb-2 select-none">
-            <p class="text-xs uppercase tracking-[0.25em] font-semibold" style="color:rgba(255,174,203,0.85)">Letra</p>
+          <div class="ly-head flex items-center justify-between mb-2 select-none">
+            <span class="ly-spacer"></span>
+            <div class="text-center min-w-0">
+              <p class="text-xs uppercase tracking-[0.25em] font-semibold" style="color:rgba(255,174,203,0.85)">Letra</p>
+              <p id="ly-song" class="ly-song hidden text-[11px] text-white/50 truncate"></p>
+            </div>
+            <button id="btn-ly-expand" class="ly-btn" aria-label="Letra a pantalla completa" title="Pantalla completa">⛶</button>
+            <button id="btn-ly-close" class="ly-btn ly-close" aria-label="Cerrar pantalla completa" title="Cerrar (Esc)">✕</button>
           </div>
           <div id="lyrics-scroll-box" class="lyrics-container flex-grow overflow-y-auto lyrics-scroll overscroll-contain">
             <div id="lyrics-window" class="flex flex-col justify-center min-h-full py-10"></div>
+          </div>
+          <div class="ly-controls">
+            <button class="js-prev ctl-btn" aria-label="Anterior"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+            <button class="js-toggle ly-play" aria-label="Reproducir o pausar">
+              <svg class="js-ic-play w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="js-ic-pause w-6 h-6 hidden" fill="white" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button class="js-next ctl-btn" aria-label="Siguiente"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></button>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ---------- Pestaña CARTITAS (PC) ---------- -->
+    <!-- ---------- Pestaña CARTITAS ---------- -->
     <section id="view-cartitas" class="view card view-card">
       <div class="text-center mb-6 select-none">
         <p class="text-3xl mb-1">💌</p>
@@ -272,6 +291,10 @@
 
     <!-- ---------- Buzón de canciones + emergencia ---------- -->
     <div class="actions-bar w-full flex flex-col sm:flex-row gap-3">
+      <button id="btn-install" class="hidden flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(255,215,168,0.1);border-color:rgba(255,215,168,0.35)">
+        <span class="text-lg">📲</span>
+        <span class="text-xs font-bold tracking-wide" style="color:var(--gold-warm)">Tener la página como app</span>
+      </button>
       <a id="btn-suggest-song" href="#" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.35)">
         <span class="text-lg">🎵</span>
         <span class="text-xs font-bold tracking-wide" style="color:#25d366">Sugiéreme una canción</span>
@@ -290,7 +313,8 @@
     <button id="btn-download-note" title="Guardar como imagen" class="absolute top-3 right-12 w-7 h-7 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-black/5 transition-all">📥</button>
     <button id="btn-close-note" aria-label="Cerrar" class="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-black/5 transition-all">✕</button>
     <p id="note-emoji" class="text-center text-2xl mb-2">💗</p>
-    <h3 id="note-title" class="text-center text-lg font-bold mb-3" style="color:var(--rosa-fuchsia)"></h3>
+    <h3 id="note-title" class="text-center text-lg font-bold mb-1" style="color:var(--rosa-fuchsia)"></h3>
+    <p id="note-date" class="hidden text-center text-[11px] italic mb-3 text-gray-500"></p>
     <p id="note-text" class="note-body text-sm leading-relaxed italic text-gray-700 min-h-[160px]"></p>
     <p id="note-sign" class="text-right font-script text-2xl mt-3" style="color:var(--rosa-fuchsia)"></p>
   </div>
@@ -304,6 +328,18 @@
     <h3 id="emergency-title" class="text-center text-lg font-bold mb-3" style="color:var(--rosa-fuchsia)"></h3>
     <p id="emergency-text" class="note-body text-sm leading-relaxed italic text-gray-700"></p>
     <p id="emergency-sign" class="text-right font-script text-2xl mt-3" style="color:var(--rosa-fuchsia)"></p>
+  </div>
+</div>
+
+<!-- ===== MODAL: UNA RAZÓN PARA AMARTE ===== -->
+<div id="reason-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center px-5 opacity-0" style="background:rgba(10,2,6,0.8);backdrop-filter:blur(6px)">
+  <div id="reason-card" class="relative w-full max-w-sm lg:max-w-md bg-pink-50 text-gray-800 rounded-2xl shadow-2xl p-6 opacity-0 scale-90 font-serif text-center">
+    <button id="btn-close-reason" aria-label="Cerrar" class="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-black/5 transition-all">✕</button>
+    <p class="text-3xl mb-1">💗</p>
+    <p id="reason-label" class="text-[11px] uppercase tracking-[0.2em] font-bold mb-3" style="color:var(--rosa-magenta)"></p>
+    <p id="reason-text" class="text-base leading-relaxed italic text-gray-700 min-h-[96px] flex items-center justify-center px-1"></p>
+    <p id="reason-count" class="text-[10px] mt-3 text-gray-400"></p>
+    <button id="btn-reason-next" class="mt-4 w-full py-3 rounded-full font-bold text-sm text-white active:scale-95 transition-all" style="background:linear-gradient(to right,var(--rosa-glow),var(--rosa-fuchsia))">Otra razón 💗</button>
   </div>
 </div>
 
@@ -355,6 +391,25 @@
   </div>
 </div>
 
+<!-- ===== Celular: mini-reproductor y barra inferior ===== -->
+<div id="mini-player" aria-label="Reproductor">
+  <div class="mp-progress"><div id="mp-bar"></div></div>
+  <button id="mp-info" class="mp-info" aria-label="Abrir el reproductor">
+    <span id="mp-emoji" class="mp-emoji">💗</span>
+    <span class="min-w-0 text-left">
+      <span id="mp-title" class="block text-[13px] font-bold text-white truncate">-</span>
+      <span id="mp-artist" class="block text-[11px] text-white/55 truncate">-</span>
+    </span>
+  </button>
+  <button class="js-prev mp-btn" aria-label="Anterior"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+  <button class="js-toggle mp-btn mp-play" aria-label="Reproducir o pausar">
+    <svg class="js-ic-play w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="js-ic-pause w-6 h-6 hidden" fill="white" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </button>
+  <button class="js-next mp-btn" aria-label="Siguiente"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></button>
+</div>
+<nav id="bottom-nav" aria-label="Secciones"></nav>
+
 <audio id="audio-track" preload="metadata"></audio>
 
 <noscript><p style="position:fixed;inset:auto 0 20px 0;text-align:center;color:#ffaecb">Esta página necesita JavaScript para funcionar 💗</p></noscript>
@@ -365,12 +420,14 @@
 <script src="data/letters.js"></script>
 <script src="data/vales.js"></script>
 <script src="data/emergency.js"></script>
+<script src="data/reasons.js"></script>
 <!-- Código -->
 <script src="js/util.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/trophies.js"></script>
 <script src="js/letters.js"></script>
 <script src="js/vales.js"></script>
+<script src="js/reasons.js"></script>
 <script src="js/player.js"></script>
 <script src="js/special-days.js"></script>
 <script src="js/editor.js"></script>

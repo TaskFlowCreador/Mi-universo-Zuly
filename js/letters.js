@@ -1,4 +1,4 @@
-/* Cartitas: tira del celular, grilla de PC, ventana de lectura (una sola para todas)
+/* Cartitas: grilla (celular y PC), ventana de lectura (una sola para todas)
    y el mensaje de "emergencia". Todo sale de data/letters.js y data/emergency.js */
 (function (Z) {
   const BASE_KEY = 'zuly_cartitas_base';
@@ -9,6 +9,10 @@
   const availableCount = () => all().filter((l) => !isLocked(l)).length;
   const readSet = () => Z.store.get(Z.KEYS.letters, []);
   const dateLabel = (l) => unlockDate(l).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+  // fechas opcionales: fecha = cuándo la escribiste · unlockAt = cuándo se abre
+  const dayOf = (iso) => new Date(iso + 'T00:00:00');
+  const shortDate = (iso) => dayOf(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+  const longDate = (iso) => dayOf(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
   // "Nueva" = una cartita que se agregó (o se desbloqueó) después de la última versión que ya conocía
   function baseline() {
@@ -25,25 +29,7 @@
   };
   const newCount = () => all().filter((_, i) => isNew(i)).length;
 
-  // ---------- tira (celular) ----------
-  function renderStrip() {
-    const strip = Z.$('letters-strip');
-    if (!strip) return;
-    strip.innerHTML = '';
-    all().forEach((l, i) => {
-      const locked = isLocked(l);
-      const b = document.createElement('button');
-      b.title = locked ? `Se abre el ${dateLabel(l)}` : l.title;
-      b.setAttribute('aria-label', b.title);
-      b.className = 'relative flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center border transition-all hover:scale-110 active:scale-95';
-      b.style.cssText = 'background:rgba(255,79,129,0.15);border-color:rgba(255,79,129,0.3)' + (locked ? ';opacity:.55' : '');
-      b.innerHTML = `<span class="text-lg">${locked ? '🔒' : l.emoji}</span>${isNew(i) ? '<span class="dot-new"></span>' : ''}`;
-      b.addEventListener('click', () => open(i, b));
-      strip.appendChild(b);
-    });
-  }
-
-  // ---------- grilla (PC) ----------
+  // ---------- grilla ----------
   function renderGrid() {
     const grid = Z.$('letters-grid');
     if (!grid) return;
@@ -62,6 +48,7 @@
         <span class="lc-emoji">${locked ? '🔒' : l.emoji}</span>
         <span class="lc-num">Cartita ${i + 1}</span>
         <span class="lc-title">${locked ? 'Sorpresa guardada' : Z.esc(l.title)}</span>
+        ${!locked && l.fecha ? `<span class="lc-date">${shortDate(l.fecha)}</span>` : ''}
         <span class="lc-state">${state}</span>`;
       card.addEventListener('click', () => open(i, card));
       grid.appendChild(card);
@@ -70,7 +57,7 @@
     if (prog) prog.textContent = `Has leído ${leidas} de ${all().length}. Cada una la escribí pensando en ti.`;
   }
 
-  function render() { renderStrip(); renderGrid(); }
+  function render() { renderGrid(); }
 
   // ---------- ventana de lectura ----------
   const modal = () => Z.$('note-modal');
@@ -118,6 +105,10 @@
     Z.$('note-emoji').textContent = l.headEmoji || l.emoji;
     Z.$('note-title').textContent = l.title;
     Z.$('note-sign').textContent = l.sign;
+    const nd = Z.$('note-date');
+    const dtxt = l.fecha ? `Escrita el ${longDate(l.fecha)}` : l.unlockAt ? `Para el ${longDate(l.unlockAt)}` : '';
+    nd.textContent = dtxt;
+    nd.classList.toggle('hidden', !dtxt);
     modal().classList.remove('hidden');
     card().scrollTop = 0;
     requestAnimationFrame(() => {
@@ -126,6 +117,7 @@
       card().style.transform = 'scale(1)';
     });
     typeWrite(l);
+    Z.vibrate(15);
     Z.trophies.markLetter(i + 1);
   }
 

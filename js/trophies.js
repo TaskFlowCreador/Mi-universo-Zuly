@@ -24,6 +24,8 @@
     { key: 'volumen', tier: 'bronze', icon: '🔊', title: 'A tu volumen', desc: 'Ajustaste el control de volumen', type: 'flag' },
     { key: 'cambio_cancion', tier: 'bronze', icon: '⏭️', title: 'Siguiente canción', desc: 'Usaste los botones de siguiente o anterior', type: 'flag' },
     { key: 'scroll_letra', tier: 'bronze', icon: '📜', title: 'Un vistazo a la letra', desc: 'Te desplazaste manualmente por la letra de una canción', type: 'flag' },
+    { key: 'razon', tier: 'bronze', icon: '💞', title: 'Una razón de más', desc: 'Tocaste «Una razón para amarte»', type: 'flag' },
+    { key: 'cancion_hoy', tier: 'bronze', icon: '✦', title: 'La canción de hoy', desc: 'Pusiste la canción que te tocaba hoy', type: 'flag' },
 
     { key: 'cancion10', tier: 'silver', icon: '🎧', title: 'Melómana', desc: 'Escuchaste 10 canciones', type: 'count', set: 'songs', threshold: 10 },
     { key: 'cartita9', tier: 'silver', icon: '📖', title: 'Coleccionista de cartas', desc: 'Leíste 9 cartitas', type: 'count', set: 'letters', threshold: 9 },
@@ -32,6 +34,8 @@
     { key: 'noche', tier: 'silver', icon: '🌙', title: 'Visita nocturna', desc: 'Entraste a la página de madrugada', type: 'flag' },
     { key: 'cancion_completa', tier: 'silver', icon: '🔁', title: 'La escuchaste completa', desc: 'Dejaste sonar una canción hasta el final', type: 'flag' },
     { key: 'pwa', tier: 'silver', icon: '📲', title: 'Ya somos casa', desc: 'Instalaste la página como app', type: 'flag' },
+    { key: 'favoritas', tier: 'silver', icon: '❤️', title: 'Corazón elegido', desc: 'Marcaste 3 canciones como favoritas', type: 'count', set: 'favs', threshold: 3 },
+    { key: 'dormir', tier: 'silver', icon: '😴', title: 'Dulces sueños', desc: 'Programaste el temporizador para dormir con música', type: 'flag' },
 
     // Las llaves (cancion20, cartita18, vale12) se conservan para no perder lo ya ganado
     { key: 'cancion20', tier: 'gold', icon: '🎶', title: 'Nuestra playlist completa', desc: 'Escuchaste todas las canciones', type: 'count', set: 'songs', threshold: 'todas' },
@@ -40,7 +44,8 @@
     { key: 'fecha', tier: 'gold', icon: '🎉', title: 'Fiel visitante', desc: 'Entraste un día de fecha especial nuestra', type: 'flag' },
     { key: 'descarga', tier: 'gold', icon: '📥', title: 'Recuerdo guardado', desc: 'Descargaste una cartita como imagen', type: 'flag' },
     { key: 'emergencia', tier: 'gold', icon: '🆘', title: 'Refugio seguro', desc: 'Abriste el mensaje de emergencia', type: 'flag' },
-    { key: 'sugerencia', tier: 'gold', icon: '🎤', title: 'DJ por un día', desc: 'Nos sugeriste una canción por WhatsApp', type: 'flag' }
+    { key: 'sugerencia', tier: 'gold', icon: '🎤', title: 'DJ por un día', desc: 'Nos sugeriste una canción por WhatsApp', type: 'flag' },
+    { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',
     get desc() { return `Desbloqueaste los ${TROPHIES.length} trofeos anteriores`; } };
@@ -54,7 +59,8 @@
 
   function totalFor(setName) {
     if (setName === 'songs') return (window.ZULY_SONGS || []).length;
-    if (setName === 'vales') return (window.ZULY_VALES || []).length;
+    if (setName === 'vales') return Z.vales ? Z.vales.availableCount() : (window.ZULY_VALES || []).length;   // vales ya abiertos por fecha
+    if (setName === 'reasons') return (window.ZULY_RAZONES || []).length;
     return Z.letters ? Z.letters.availableCount() : (window.ZULY_LETTERS || []).length; // cartitas ya abiertas por fecha
   }
   const keyFor = (setName) => Z.KEYS[setName];
@@ -99,6 +105,7 @@
     banner.classList.remove('hidden');
     requestAnimationFrame(() => banner.classList.add('show'));
     Z.fx.rain(4000);
+    Z.vibrate([30, 40, 30]);
     let closed = false;
     const close = () => {
       if (closed) return; closed = true;

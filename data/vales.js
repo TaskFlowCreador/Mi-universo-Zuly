@@ -2,6 +2,10 @@
    NUESTROS VALES SECRETOS
    Para agregar uno: una línea nueva al final con su emoji y su texto.
    (Ella los canjea una sola vez y queda guardado en su celular.)
+
+   Opcional:  desde: '2026-12-24'  →  el vale aparece con candado 🔒 hasta ese día
+              (ideal para vales de Navidad, de su cumpleaños, de vacaciones...).
+   Ejemplo:   { emoji: '🎄', text: 'Vale por una cena de Navidad hecha por mí.', desde: '2026-12-24' },
    ============================================================ */
 window.ZULY_VALES = [
   { emoji: '🎬', text: 'Vale por elegir la película, sin que nadie proteste.' },

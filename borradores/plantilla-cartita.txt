@@ -1,0 +1,19 @@
+PLANTILLA DE CARTITA  (copia este bloque al FINAL de data/letters.js, con una coma después de la cartita anterior)
+
+  {
+    emoji: "💌", title: "Título de la cartita", sign: "Te amo, mi Zuly 💞",
+    fecha: "2026-11-26",          // cuándo la escribiste (opcional, se muestra en la cartita)
+    // unlockAt: "2026-11-30",    // opcional: se abre ese día (antes se ve con candado 🔒)
+    text: `Mi Zuly,
+
+Escribe aquí tu mensaje. Deja una línea en blanco para separar párrafos.
+
+Siempre tuyo.`
+  },
+
+IDEAS PARA SORPRESAS PROGRAMADAS (con unlockAt):
+  - Su cumpleaños (30 de noviembre)
+  - Cada mesiversario (día 30 de cada mes)
+  - Navidad (2026-12-25) y Año Nuevo (2027-01-01)
+  - Aniversario (30 de septiembre)
+  - Cápsula del tiempo: una cartita que se abre dentro de un año

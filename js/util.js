@@ -20,7 +20,9 @@ window.Z = window.Z || {};
     letters: 'zuly_cartitas_leidas',
     vales: 'zuly_vales_reclamados',
     trophies: 'zuly_logros_desbloqueados',
-    flags: 'zuly_trophy_flags'
+    flags: 'zuly_trophy_flags',
+    favs: 'zuly_favoritas',            // canciones favoritas (nombre del mp3)
+    reasons: 'zuly_razones_vistas'     // razones para amarte que ya vio (posición en data/reasons.js)
   };
 
   Z.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,6 +47,17 @@ window.Z = window.Z || {};
 
   // Para que las distintas partes se avisen cuando algo cambia (leíste una carta, ganaste un trofeo...)
   Z.changed = () => document.dispatchEvent(new Event('zuly:state'));
+
+  // Un número que cambia una vez al día (a la medianoche de ella): sirve para "la canción de hoy", "la razón de hoy"...
+  Z.dayNumber = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+
+  // Vibración suave en el celular (si el aparato la permite)
+  Z.vibrate = (ms = 15) => {
+    try {
+      const touched = !navigator.userActivation || navigator.userActivation.hasBeenActive;   // el navegador solo la permite tras un toque
+      if (navigator.vibrate && touched) navigator.vibrate(ms);
+    } catch (e) { /* no pasa nada */ }
+  };
 
   Z.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   Z.isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;

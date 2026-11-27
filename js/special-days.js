@@ -1,15 +1,29 @@
-/* Contador "nuestro tiempo juntos" y avisos de fechas especiales (aniversario, cumpleaños, mesiversario).
+/* Contador "nuestro tiempo juntos" y avisos de fechas especiales (aniversario, cumpleaños, mesiversario
+   y hitos de días juntos: 1.000, 1.500, 2.000...).
    Las fechas se ajustan en data/config.js */
 (function (Z) {
   const cfg = window.ZULY_CONFIG;
   const START = new Date(cfg.empezamos);
 
+  // Hitos: cada 500 días desde el día 1.000
+  const HITO = 500, HITO_DESDE = 1000;
+  const daysTogether = (now = Date.now()) => Math.floor(Math.max(0, now - START.getTime()) / 86400000);
+  const isHito = (days) => days >= HITO_DESDE && days % HITO === 0;
+  const nextHito = (days) => Math.max(HITO_DESDE, (Math.floor(days / HITO) + 1) * HITO);
+
   function initCounter() {
     const d = Z.$('counter-days'), h = Z.$('counter-hours'), m = Z.$('counter-minutes'), s = Z.$('counter-seconds');
-    const foot = Z.$('counter-foot');
+    const foot = Z.$('counter-foot'), nextEl = Z.$('counter-next');
     if (foot) foot.textContent = `desde el ${START.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ de (\d{4})$/, ' del $1')}, y contando...`;
+    let lastDay = -1;
     const tickCounter = () => {
       const diff = Math.max(0, Date.now() - START.getTime());
+      const dd = Math.floor(diff / 86400000);
+      if (nextEl && dd !== lastDay) {
+        lastDay = dd;
+        const n = nextHito(dd);
+        nextEl.textContent = `Próximo hito: ${n.toLocaleString('es-ES')} días · faltan ${(n - dd).toLocaleString('es-ES')}`;
+      }
       d.textContent = Math.floor(diff / 86400000).toLocaleString('es-ES');
       h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
@@ -38,15 +52,23 @@
 
   function showBanner() {
     const info = getInfo(new Date());
-    if (!info) return;
+    const days = daysTogether();
+    const hito = isHito(days);
+    if (!info && !hito) return;
     const start = START.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) + ' del ' + START.getFullYear();
+    const info_ = info || {};   // en un día de hito sin otra fecha especial no hay "info"; los textos de abajo no la usan
     const messages = {
-      'aniversario': { emoji: '💍', text: `¡Feliz aniversario, mi Zuly! Hoy cumplimos ${info.months} meses juntos, contados uno por uno desde el ${start}. Te amo.` },
-      'cumple-zuly': { emoji: '🎂', text: '¡Feliz cumpleaños, mi Zuly! Hoy es tu día, mi amor. Que se cumplan todos tus sueños. Te amo con todo mi corazón.' + (info.months ? ` Y hoy, además, cumplimos ${info.months} meses juntos. 💗` : '') },
+      'aniversario': { emoji: '💍', text: `¡Feliz aniversario, mi Zuly! Hoy cumplimos ${info_.months} meses juntos, contados uno por uno desde el ${start}. Te amo.` },
+      'cumple-zuly': { emoji: '🎂', text: '¡Feliz cumpleaños, mi Zuly! Hoy es tu día, mi amor. Que se cumplan todos tus sueños. Te amo con todo mi corazón.' + (info_.months ? ` Y hoy, además, cumplimos ${info_.months} meses juntos. 💗` : '') },
       'cumple-joshua': { emoji: '🎉', text: 'Hoy es el cumpleaños de tu Joshua, y no hay mejor manera de celebrarlo que pensando en ti.' },
-      'mesiversario': { emoji: '💗', text: `¡Feliz mes cumplido! Hoy llegamos a los ${info.months} meses juntos.` }
+      'mesiversario': { emoji: '💗', text: `¡Feliz mes cumplido! Hoy llegamos a los ${info_.months} meses juntos.` }
     };
-    const msg = messages[info.type];
+    let msg = info ? messages[info.type] : null;
+    if (hito) {
+      const n = days.toLocaleString('es-ES');
+      if (msg) msg = { ...msg, text: `${msg.text} Y hoy, además, cumplimos ${n} días juntos. ✨` };
+      else msg = { emoji: '🌟', text: `¡Hoy cumplimos ${n} días juntos, mi Zuly! Cada uno de ellos valió la pena. Te amo.` };
+    }
     const banner = Z.$('special-day-banner');
     if (!msg || !banner) return;
     Z.trophies.unlockFlag('fecha');
@@ -60,5 +82,5 @@
     setTimeout(close, 9000);
   }
 
-  Z.special = { initCounter, showBanner, getInfo };
+  Z.special = { initCounter, showBanner, getInfo, daysTogether, isHito, nextHito };
 })(window.Z);

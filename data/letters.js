@@ -11,6 +11,10 @@
      text       el mensaje (puedes dejar líneas en blanco para separar párrafos)
      unlockAt   (opcional) fecha 'AAAA-MM-DD': antes de ese día se ve con candado 🔒
                 — ideal para dejar una sorpresa lista, ej. para su cumpleaños.
+     fecha      (opcional) 'AAAA-MM-DD' = el día en que la escribiste. Se muestra en la cartita
+                («Escrita el 26 de noviembre de 2026») y poco a poco se vuelve un diario de ustedes.
+                Si no la pones, simplemente no se muestra fecha (las cartas viejas no la tienen).
+                Si la cartita es programada (unlockAt) y no tiene fecha, dice «Para el <día de apertura>».
      acrostico  (opcional) true = al terminar resalta la 1ª letra de cada párrafo
      headEmoji  (opcional) emoji distinto para la parte de arriba de la carta
    ============================================================ */

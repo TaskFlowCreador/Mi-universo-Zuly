@@ -1,4 +1,5 @@
-/* Arranque: sobre de bienvenida, navegación por pestañas (PC) y conexión de todas las partes. */
+/* Arranque: sobre de bienvenida, navegación (pestañas en PC / barra inferior en celular),
+   mini-reproductor, instalación como app y conexión de todas las partes. */
 (function (Z) {
   const cfg = window.ZULY_CONFIG;
   const letterScreen = Z.$('letter-screen'), playerScreen = Z.$('player-screen');
@@ -10,28 +11,38 @@
   ];
   let activeView = 'musica';
 
-  // ---------- pestañas (solo se ven en PC; en celular todo sigue en una sola página) ----------
+  // ---------- navegación: pestañas arriba (PC) y barra inferior (celular) ----------
   function buildNav() {
-    const nav = Z.$('app-nav');
-    nav.innerHTML = '';
+    const top = Z.$('app-nav'), bottom = Z.$('bottom-nav');
+    top.innerHTML = ''; bottom.innerHTML = '';
     VIEWS.forEach((v) => {
       const b = document.createElement('button');
       b.className = 'nav-btn' + (v.id === activeView ? ' is-active' : '');
       b.dataset.view = v.id;
       b.innerHTML = `<span>${v.icon}</span><span>${v.label}</span><span class="nav-badge" data-badge="${v.id}"></span>`;
       b.addEventListener('click', () => showView(v.id));
-      nav.appendChild(b);
+      top.appendChild(b);
+
+      const m = document.createElement('button');
+      m.className = 'bn-btn' + (v.id === activeView ? ' is-active' : '');
+      m.dataset.view = v.id;
+      m.setAttribute('aria-label', v.label);
+      m.innerHTML = `<span class="bn-ico">${v.icon}</span><span>${v.label}</span><span class="bn-badge" data-bbadge="${v.id}" style="display:none"></span>`;
+      m.addEventListener('click', () => { showView(v.id); Z.vibrate(8); });
+      bottom.appendChild(m);
     });
     updateBadges();
   }
   function showView(id) {
     activeView = id;
+    document.body.dataset.view = id;
     VIEWS.forEach((v) => {
       const s = Z.$(`view-${v.id}`);
       if (s) s.classList.toggle('is-active', v.id === id);
     });
-    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.view === id));
+    document.querySelectorAll('.nav-btn,.bn-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.view === id));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateMini();
   }
   function updateBadges() {
     const set = (id, text, isNew) => {
@@ -47,6 +58,30 @@
     set('cartitas', news > 0 ? `${news} nueva${news > 1 ? 's' : ''}` : String(window.ZULY_LETTERS.length), news > 0);
     set('vales', `${v.done}/${v.total}`);
     set('trofeos', `${t.done}/${t.total}`);
+    // barra inferior: solo se avisa cuando hay cartitas nuevas
+    const bb = document.querySelector('[data-bbadge="cartitas"]');
+    if (bb) { bb.textContent = String(news); bb.style.display = news > 0 ? '' : 'none'; }
+  }
+
+  // ---------- mini-reproductor (celular) ----------
+  // Aparece cuando el reproductor grande no se ve: en otra sección, o más abajo en la lista de canciones.
+  let npVisible = true;
+  function updateMini() {
+    const on = document.body.classList.contains('in-app') && !(activeView === 'musica' && npVisible) && !Z.player.isLyricsFull();
+    document.body.classList.toggle('mini-on', on);
+  }
+  function bindMini() {
+    const np = document.querySelector('.np');
+    if ('IntersectionObserver' in window && np) {
+      new IntersectionObserver((entries) => {
+        npVisible = entries[0].isIntersecting && entries[0].intersectionRatio > 0.2;
+        updateMini();
+      }, { threshold: [0, 0.2, 0.5] }).observe(np);
+    }
+    Z.$('mp-info').addEventListener('click', () => {
+      if (activeView !== 'musica') showView('musica'); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.addEventListener('zuly:layout', updateMini);
   }
 
   // ---------- sobre de bienvenida ----------
@@ -66,6 +101,7 @@
       setTimeout(() => {
         letterScreen.classList.add('hidden');
         document.body.classList.add('in-app');
+        updateMini();
         playerScreen.classList.remove('hidden');
         void playerScreen.clientHeight;
         playerScreen.classList.remove('opacity-0');
@@ -83,13 +119,47 @@
     Z.$('btn-emergency-contact').href = wa(cfg.mensajeEmergencia);
   }
 
+  // ---------- instalar como app + funcionar sin internet ----------
+  function bindInstall() {
+    const btn = Z.$('btn-install');
+    const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferred = e;
+      if (!standalone()) btn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      btn.classList.add('hidden'); deferred = null;
+      Z.trophies.unlockFlag('pwa');
+      Z.toast('¡Instalada! Ya estamos en tu pantalla de inicio 💗');
+    });
+    if (isIOS && !standalone()) btn.classList.remove('hidden');   // iPhone no avisa solo: se muestran las instrucciones
+    btn.addEventListener('click', async () => {
+      if (deferred) {
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (e) { /* cerró el aviso */ }
+        deferred = null; btn.classList.add('hidden');
+      } else if (isIOS) {
+        Z.toast('En Safari: toca Compartir ⬆️ y luego «Añadir a pantalla de inicio»');
+      }
+    });
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* sin modo sin conexión, pero todo lo demás funciona */ }));
+    }
+  }
+
   function init() {
     Z.trophies.migrateSongs();
     Z.player.init();
     Z.vales.init();
+    Z.reasons.init();
     Z.letters.init();
     Z.trophies.render();
+    document.body.dataset.view = activeView;
     buildNav();
+    bindMini();
+    bindInstall();
     document.addEventListener('zuly:state', updateBadges);
     bindEnvelope();
     bindWhatsapp();
