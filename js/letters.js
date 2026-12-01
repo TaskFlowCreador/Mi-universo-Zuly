@@ -1,5 +1,5 @@
 /* Cartitas: grilla (celular y PC), ventana de lectura (una sola para todas)
-   y el mensaje de "emergencia". Todo sale de data/letters.js y data/emergency.js */
+   y el mensaje de "emergencia". Todo sale de data/cartitas.js y data/emergency.js */
 (function (Z) {
   const BASE_KEY = 'zuly_cartitas_base';
   const all = () => window.ZULY_LETTERS || [];
@@ -29,6 +29,27 @@
   };
   const newCount = () => all().filter((_, i) => isNew(i)).length;
 
+  // ---------- filtro (Todas / Ábrela cuando…) ----------
+  let filter = 'todas';
+  const cuandoCount = () => all().filter((l) => l.grupo === 'cuando').length;
+  function renderFilter() {
+    const box = Z.$('letters-filter');
+    if (!box) return;
+    const n = cuandoCount();
+    box.classList.toggle('hidden', n === 0);
+    if (n === 0) { filter = 'todas'; return; }
+    box.innerHTML = '';
+    [['todas', `Todas (${all().length})`], ['cuando', `💌 Ábrela cuando… (${n})`]].forEach(([k, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pl-chip' + (filter === k ? ' is-on' : '');
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(filter === k));
+      b.addEventListener('click', () => { filter = k; render(); });
+      box.appendChild(b);
+    });
+  }
+
   // ---------- grilla ----------
   function renderGrid() {
     const grid = Z.$('letters-grid');
@@ -40,13 +61,14 @@
       const locked = isLocked(l);
       const wasRead = read.includes(i + 1);
       if (wasRead) leidas++;
+      if (filter === 'cuando' && l.grupo !== 'cuando') return;
       const fresh = isNew(i);
       const card = document.createElement('button');
-      card.className = 'letter-card' + (locked ? ' is-locked' : '') + (fresh ? ' is-new' : '');
+      card.className = 'letter-card' + (locked ? ' is-locked' : '') + (fresh ? ' is-new' : '') + (l.grupo === 'cuando' ? ' is-cuando' : '');
       const state = locked ? `🔒 Se abre el ${dateLabel(l)}` : fresh ? '✦ Nueva' : wasRead ? 'Leída ✓' : 'Sin leer';
       card.innerHTML = `
         <span class="lc-emoji">${locked ? '🔒' : l.emoji}</span>
-        <span class="lc-num">Cartita ${i + 1}</span>
+        <span class="lc-num">${l.grupo === 'cuando' && !locked ? 'Ábrela cuando…' : `Cartita ${i + 1}`}</span>
         <span class="lc-title">${locked ? 'Sorpresa guardada' : Z.esc(l.title)}</span>
         ${!locked && l.fecha ? `<span class="lc-date">${shortDate(l.fecha)}</span>` : ''}
         <span class="lc-state">${state}</span>`;
@@ -57,7 +79,7 @@
     if (prog) prog.textContent = `Has leído ${leidas} de ${all().length}. Cada una la escribí pensando en ti.`;
   }
 
-  function render() { renderGrid(); }
+  function render() { renderFilter(); renderGrid(); }
 
   // ---------- ventana de lectura ----------
   const modal = () => Z.$('note-modal');
@@ -119,6 +141,7 @@
     typeWrite(l);
     Z.vibrate(15);
     Z.trophies.markLetter(i + 1);
+    if (l.flag) Z.trophies.unlockFlag(l.flag);
   }
 
   function close() {

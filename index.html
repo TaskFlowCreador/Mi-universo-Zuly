@@ -84,6 +84,10 @@
     </div>
     <p id="counter-foot" class="hdr-counter-foot text-center text-[10px] italic mt-2" style="color:rgba(255,174,203,0.5)">desde el 30 de septiembre del 2015, y contando...</p>
     <p id="counter-next" class="hdr-counter-next text-center text-[10px] mt-0.5" style="color:rgba(255,215,168,0.55)"></p>
+    <p id="counter-prom" class="hdr-counter-prom text-center mt-2" hidden>
+      <span id="prom-label" class="block text-[10px] italic" style="color:rgba(255,174,203,0.6)"></span>
+      <span id="prom-time" class="prom-time block font-bold tabular-nums text-base bg-clip-text text-transparent" style="background-image:linear-gradient(to bottom right,var(--rosa-soft),var(--rosa-fuchsia))"></span>
+    </p>
   </div>
 </header>
 
@@ -265,6 +269,7 @@
         <h3 class="font-script text-3xl mb-1" style="color:var(--gold-warm)">Nuestras cartitas</h3>
         <p id="letters-progress" class="text-xs max-w-md mx-auto leading-relaxed" style="color:rgba(255,215,168,0.65)"></p>
       </div>
+      <div id="letters-filter" class="letters-filter hidden" role="group" aria-label="Filtrar cartitas"></div>
       <div id="letters-grid" class="letter-grid"></div>
     </section>
 
@@ -417,7 +422,7 @@
 <!-- Datos: aquí viven las canciones, cartitas, vales y ajustes (ver carpeta data/) -->
 <script src="data/config.js"></script>
 <script src="data/songs.js"></script>
-<script src="data/letters.js"></script>
+<script src="data/cartitas.js"></script>
 <script src="data/vales.js"></script>
 <script src="data/emergency.js"></script>
 <script src="data/reasons.js"></script>

@@ -15,9 +15,9 @@ css/
   tailwind.css      utilidades de Tailwind ya generadas (no se edita a mano)
 js/                 el código, un archivo por tema: player, letters, vales, reasons, trophies, editor...
 data/               ⭐ AQUÍ se agrega contenido nuevo
-  config.js           fecha de inicio, WhatsApp, cumpleaños, carpeta del audio
+  config.js           fecha de inicio, fecha del compromiso, WhatsApp, cumpleaños, carpeta del audio
   songs.js            las canciones (una línea por canción)
-  letters.js          las cartitas
+  cartitas.js         las cartitas (su código vive en js/letters.js; no los confundas)
   vales.js            los vales
   reasons.js          las frases de «Una razón para amarte»
   emergency.js        el mensaje de "abrir solo en caso de emergencia"
@@ -55,7 +55,7 @@ Si la letra tiene traducción, cada línea puede llevar `"translation": "..."` (
 
 ## Agregar una cartita 💌
 
-En `data/letters.js`, copia el último bloque `{ ... }`, pégalo al final (con coma después del anterior) y cambia el texto.
+En `data/cartitas.js`, copia el último bloque `{ ... }`, pégalo al final (con coma después del anterior) y cambia el texto.
 
 ```js
 {

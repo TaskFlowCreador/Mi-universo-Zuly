@@ -4,6 +4,8 @@
 window.ZULY_CONFIG = {
   // Desde cuándo cuenta el contador "Nuestro tiempo juntos"
   empezamos: '2015-09-30T00:00:00',
+  // Desde cuándo cuenta el contador "Prometidos" (la noche en que le pediste matrimonio)
+  compromiso: '2026-11-28T00:00:00',
   // Para los avisos de aniversario / mesiversario (mes y año en que empezó todo; mes: 0 = enero)
   inicioMes: 8, inicioAnio: 2015,
 

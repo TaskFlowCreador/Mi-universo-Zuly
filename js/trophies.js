@@ -45,6 +45,7 @@
     { key: 'descarga', tier: 'gold', icon: '📥', title: 'Recuerdo guardado', desc: 'Descargaste una cartita como imagen', type: 'flag' },
     { key: 'emergencia', tier: 'gold', icon: '🆘', title: 'Refugio seguro', desc: 'Abriste el mensaje de emergencia', type: 'flag' },
     { key: 'sugerencia', tier: 'gold', icon: '🎤', title: 'DJ por un día', desc: 'Nos sugeriste una canción por WhatsApp', type: 'flag' },
+    { key: 'prometida', tier: 'gold', icon: '💍', title: 'Mi prometida', desc: 'Leíste la primera carta de tu prometido', type: 'flag' },
     { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',

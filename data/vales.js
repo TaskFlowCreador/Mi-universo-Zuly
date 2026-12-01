@@ -19,5 +19,6 @@ window.ZULY_VALES = [
   { emoji: '🛁', text: 'Vale por una tarde de spa casero, vela y todo incluido.' },
   { emoji: '💌', text: 'Vale por una carta escrita a mano, además de las de aquí.' },
   { emoji: '🎶', text: 'Vale por elegir la playlist completa de un día entero.' },
-  { emoji: '🃏', text: 'Vale por otra idea: pide lo que quieras, yo me comprometo a cumplirlo.' }
+  { emoji: '🃏', text: 'Vale por otra idea: pide lo que quieras, yo me comprometo a cumplirlo.' },
+  { emoji: '💍', text: 'Vale por una cita para planear nuestro futuro: tú eliges el lugar y soñamos juntos.' }
 ];

@@ -15,7 +15,7 @@ const load = (f) => {
 };
 
 const errors = [], warns = [], infos = [], missingMp3 = [];
-['data/config.js', 'data/songs.js', 'data/letters.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js'].forEach(load);
+['data/config.js', 'data/songs.js', 'data/cartitas.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js'].forEach(load);
 const W = sandbox.window;
 const cfg = W.ZULY_CONFIG || {}, songs = W.ZULY_SONGS || [], letters = W.ZULY_LETTERS || [], vales = W.ZULY_VALES || [], razones = W.ZULY_RAZONES || [];
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00'));

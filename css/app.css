@@ -351,3 +351,23 @@ body.ly-open{overflow:hidden;}
 @media (min-width:1024px){
   #achievement-banner,#special-day-banner{top:84px;}
 }
+
+/* ---- filtro de cartitas y «Ábrela cuando…» ---- */
+.letters-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-.5rem 0 1.25rem;}
+.letter-card.is-cuando{border-style:dashed;border-color:rgba(255,215,168,.35);}
+.letter-card.is-cuando .lc-num{color:var(--rosa-soft);letter-spacing:.12em;}
+/* contador de prometidos */
+.hdr-counter-prom[hidden]{display:none;}
+.hdr-counter-prom .prom-time{line-height:1.15;}
+@media (min-width:1024px){
+  /* en PC: una sola línea; para que la cabecera no crezca se esconden las 2 líneas chicas de abajo (desde cuándo / próximo hito) */
+  body.in-app .hdr-counter-prom{margin-top:3px;text-align:right;white-space:nowrap;}
+  body.in-app .hdr-counter-prom span{display:inline;}
+  body.in-app .hdr-counter-prom .prom-time{font-size:.82rem;margin-left:6px;}
+  body.in-app .hdr-counter-next,body.in-app .hdr-counter-foot{display:none;}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  /* pantallas justas: solo 💍 + tiempo, para que la cabecera no se apriete */
+  body.in-app #prom-label{display:none;}
+  body.in-app #prom-time::before{content:'💍 ';-webkit-text-fill-color:initial;}
+}

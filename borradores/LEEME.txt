@@ -3,5 +3,5 @@ BORRADORES  (privado: esta carpeta NO se publica en la página, solo vive en Git
 Aquí puedes dejar cartitas a medias, ideas de canciones, frases para "Una razón para amarte"...
 Todo lo que esté aquí NO lo ve ella.
 
-Cuando una cartita esté lista, cópiala a data/letters.js (al final de la lista).
+Cuando una cartita esté lista, cópiala a data/cartitas.js (al final de la lista).
 Mira plantilla-cartita.txt.
