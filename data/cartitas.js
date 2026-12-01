@@ -187,5 +187,117 @@ Admito también que deseo que nuestro amor crezca más, que sea más intenso, qu
 Le pido a Dios que bendiga mucho nuestra relación.
 
 Te amo, mi Zuly.`
+  },
+  {
+    emoji: "🥺", title: "Ábrela cuando me extrañes", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Si estás leyendo esto es porque me extrañas, y debes saber que yo también te extraño, probablemente en este mismo momento.
+
+Cuando no estoy a tu lado, miro nuestras fotos y no dejo de pensar en cuánto te amo.
+
+Cierra los ojos un momento y acuérdate de todas las escenas del video que tenemos de nuestra relación, con la canción «Until I Found You». Ahí estamos los dos, y nada de eso se va.
+
+Pronto volvemos a estar juntos, y mientras tanto aquí tienes mi abrazo.
+
+Te amo.`
+  },
+  {
+    emoji: "🤗", title: "Ábrela cuando estés triste", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi amor.
+
+Si estás aquí es porque hoy no es un buen día, y quiero que sepas que no tienes que explicarme nada, ni sonreír, ni ser fuerte.
+
+Lo que sí quiero que recuerdes es lo increíble que eres y el brillo único que siempre tienes en ti. Eres fuerte y valiente, como aquella vez que subimos a la rueda moscovita.
+
+Los días tristes pasan, y yo me quedo. Si quieres hablar, me llamas. Si no, te acompaño en silencio, con un abrazo reconfortante, como tu lugar seguro, o con tu helado Pop 2 Go.
+
+Todo va a estar bien. Te amo.`
+  },
+  {
+    emoji: "🌙", title: "Ábrela cuando no puedas dormir", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Respira hondo. Hoy no hay nada que resolver y nada que demostrar.
+
+Piensa en cómo se empieza a sentir tu respiración cuando me das un abrazo, y cuando me escuchas decir que todo ya pasó, que estamos bien. Eso es lo único que tienes que hacer ahora.
+
+Yo estoy en algún lugar pensando en ti y deseando que descanses. Mañana será otro día y lo vamos a poder.
+
+Buenas noches, mi amor. Te cuido desde aquí.`
+  },
+  {
+    emoji: "💪", title: "Ábrela cuando dudes de ti", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Sé que a veces dudas de ti, y quiero que leas con calma lo que yo veo.
+
+Veo a una enfermera brillante, imparable, única, dedicada y la mejor. Veo a una mujer con una fuerza absoluta, que siempre intenta hacer lo mejor.
+
+Cuando tú te ves pequeña, yo te veo grande, y siempre ha sido así. Estoy muy orgulloso de ti, aunque hoy no lo sientas.
+
+Eres mucho más de lo que crees. Te amo.`
+  },
+  {
+    emoji: "🎉", title: "Ábrela cuando estés feliz", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Si estás leyendo esto, algo bueno te pasó, y solo por eso ya me alegro. No sé qué fue, pero siempre es increíble poder verte sonreír y ver cómo se ponen brillosos esos ojos hermosos de felicidad.
+
+Disfrútalo todo, sin pensar en lo que viene después. Y cuéntamelo, que quiero celebrarlo contigo, aunque sea comiendo dos hamburguesas de Don Lucho y un batido.
+
+Ver feliz a mi persona favorita es lo que más disfruto en el mundo. Te amo.`
+  },
+  {
+    emoji: "🕊️", title: "Ábrela cuando estemos peleados", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Si estás leyendo esto es porque discutimos, y antes que nada quiero decirte algo: discúlpame mucho. Lo que más me importa eres tú, no tener la razón.
+
+Sé que a veces sientes que no te entiendo en una primera instancia, y estoy trabajando en eso.
+
+No quiero ganar una discusión, quiero ganar contigo. Somos un equipo, y los equipos se pelean, pero siempre vuelven a ser equipo.
+
+Ven, hablemos con calma. Te amo.`
+  },
+  {
+    emoji: "🩺", title: "Ábrela cuando salgas cansada del trabajo", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Zuly.
+
+Si estás leyendo esto, acabas de terminar un turno largo y llegaste con el cuerpo cansado y la cabeza llena.
+
+Quiero que sepas que aguantar una jornada pesada, llegar al final del día y continuar vale mucho, aunque nadie te lo diga. Yo sí lo veo, y estoy orgulloso.
+
+Ahora quítate los zapatos. Toma un poco de agua, come algún dulce que tengas, dúchate y deja de pensar en el resto: solo tómate un respiro para ti primero. Ya cumpliste por hoy.
+
+Aquí tienes mi abrazo cuando quieras. Te amo.`
+  },
+  {
+    emoji: "💍", title: "Ábrela cuando quieras recordar por qué dijiste que sí", sign: "Tu Joshua 💞",
+    fecha: "2026-12-01",
+    grupo: "cuando",
+    text: `Mi Prometida.
+
+Si estás leyendo esto, quizá hoy te acordaste de la noche del 28 de noviembre y quieres recordar por qué lo hicimos.
+
+Yo te lo cuento. Te pedí que te cases conmigo porque contigo me siento en casa y eres el gran amor de mi vida. Y lo haría otra vez, todos los días.
+
+Si algún día el camino se hace difícil, estaré ahí para sostenerte, para abrazarte y mimarte. Jamás vas a estar sola, siempre siempre estaré contigo.
+
+Te amo.`
   }
 ];
