@@ -11,7 +11,7 @@
   let timer = null, starEl = null, busy = false, shown = 0;
 
   const msgs = () => (window.ZULY_DESEOS || []).filter(Boolean);
-  const anyModalOpen = () => ['note-modal', 'reason-modal', 'emergency-modal', 'wish-modal']
+  const anyModalOpen = () => ['note-modal', 'reason-modal', 'emergency-modal', 'wish-modal', 'wrapped-modal']
     .some((id) => { const m = Z.$(id); return m && !m.classList.contains('hidden'); });
   const eligible = () => !Z.reduceMotion && !document.hidden && document.body.classList.contains('in-app') &&
     (FORCE || (Z.atmosphere && Z.atmosphere.isNight())) && !anyModalOpen() && !busy && msgs().length > 0;

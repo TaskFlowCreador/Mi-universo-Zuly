@@ -295,6 +295,7 @@
         <h3 class="font-script text-2xl mb-1" style="color:var(--gold-warm)">Sala de trofeos</h3>
         <p class="text-xs max-w-xs mx-auto leading-relaxed mb-3" style="color:rgba(255,215,168,0.65)">Explora todo el sitio y desbloquéalos</p>
         <p id="trophies-progress" class="text-[11px] font-bold tracking-wide" style="color:var(--gold-warm)"></p>
+        <button id="btn-wrapped" type="button" class="wrapped-btn"><span class="wrapped-btn-ico" aria-hidden="true">🎁</span><span class="wrapped-btn-txt"><b>Tu resumen del año</b><small>Tu música, tus cartitas y más</small></span><span class="wr-badge hidden">NUEVO</span></button>
       </div>
       <div id="trophies-list" class="trophies-list soft-scroll"></div>
     </section>
@@ -340,6 +341,13 @@
 </div>
 
 <!-- ===== MODAL: DESEO DE LA ESTRELLA FUGAZ ===== -->
+<div id="wrapped-modal" class="hidden wrapped-modal" role="dialog" aria-modal="true" aria-label="Tu resumen del año">
+  <div id="wr-prog" class="wr-prog" aria-hidden="true"></div>
+  <button type="button" class="wr-x" data-wr-close aria-label="Cerrar resumen">✕</button>
+  <div id="wr-stage" class="wr-stage"></div>
+  <p id="wr-hint" class="wr-hint">Toca para seguir</p>
+</div>
+
 <div id="wish-modal" class="hidden wish-modal" role="dialog" aria-modal="true" aria-label="Un deseo">
   <div id="wish-stage1" class="wish-stage">
     <div class="wish-star" aria-hidden="true">🌠</div>
@@ -460,6 +468,7 @@
 <script src="data/reasons.js"></script>
 <script src="data/frases.js"></script>
 <script src="data/deseos.js"></script>
+<script src="data/wrapped.js"></script>
 <!-- Código -->
 <script src="js/util.js"></script>
 <script src="js/effects.js"></script>
@@ -472,9 +481,9 @@
 <script src="js/special-days.js"></script>
 <script src="js/greeting.js"></script>
 <script src="js/atmosphere.js"></script>
-<script src="js/pulse.js"></script>
 <script src="js/reactions.js"></script>
 <script src="js/wish.js"></script>
+<script src="js/wrapped.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>

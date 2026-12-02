@@ -169,7 +169,7 @@
     Z.trophies.passive();
     try { Z.special.showBanner(); } catch (e) { console.error('No se pudo mostrar el aviso de fecha especial:', e); }
     // Lo "decorativo" va aparte: si algo de esto fallara, lo principal (música, cartitas, vales) sigue funcionando
-    [['sonidos', () => Z.sound && Z.sound.init()], ['ambiente', () => Z.atmosphere && Z.atmosphere.init()], ['estrella', () => Z.wish && Z.wish.init()]]
+    [['sonidos', () => Z.sound && Z.sound.init()], ['ambiente', () => Z.atmosphere && Z.atmosphere.init()], ['estrella', () => Z.wish && Z.wish.init()], ['resumen', () => Z.wrapped && Z.wrapped.init()]]
       .forEach(([n, f]) => { try { f(); } catch (e) { console.error('No se pudo iniciar ' + n + ':', e); } });
   }
   init();

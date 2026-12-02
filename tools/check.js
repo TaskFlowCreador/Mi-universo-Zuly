@@ -102,10 +102,6 @@ deseos.forEach((t, i) => {
   else { if (dsSeen.has(t)) warns.push(`Deseo ${i + 1}: está repetido.`); dsSeen.add(t); }
 });
 
-// ---- pulso del disco (data/pulse/<mp3>.json) ----
-const sinPulso = songs.filter((s) => s.file && !fs.existsSync(path.join(ROOT, 'data', 'pulse', s.file.replace(/\.[^.]+$/, '') + '.json')));
-if (sinPulso.length) infos.push(`${sinPulso.length} canción(es) sin archivo de pulso (el disco hará un latido suave y parejo): ${sinPulso.map((s) => s.file).join(', ')}. Avísale a Claude y lo genera.`);
-
 if (missingMp3.length) {
   warns.push(`No encuentro ${missingMp3.length} mp3 en "${cfg.carpetaAudio || 'la carpeta principal'}" (si corres esto en una copia sin los mp3, es normal):`);
   missingMp3.slice(0, 5).forEach((m) => warns.push('     - ' + m));

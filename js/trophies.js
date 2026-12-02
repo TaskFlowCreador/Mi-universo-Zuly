@@ -48,6 +48,7 @@
     { key: 'prometida', tier: 'gold', icon: '💍', title: 'Mi prometida', desc: 'Leíste la primera carta de tu prometido', type: 'flag' },
     { key: 'reaccion', tier: 'bronze', icon: '🥹', title: 'Corazón sincero', desc: 'Reaccionaste a una cartita', type: 'flag' },
     { key: 'deseo', tier: 'silver', icon: '🌠', title: 'Pedidora de deseos', desc: 'Atrapaste una estrella fugaz y pediste un deseo', type: 'flag' },
+    { key: 'resumen', tier: 'bronze', icon: '🎁', title: 'Mi año contigo', desc: 'Viste tu resumen del año hasta el final', type: 'flag' },
     { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',
