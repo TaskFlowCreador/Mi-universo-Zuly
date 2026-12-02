@@ -15,7 +15,7 @@ const load = (f) => {
 };
 
 const errors = [], warns = [], infos = [], missingMp3 = [];
-['data/config.js', 'data/songs.js', 'data/cartitas.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js'].forEach(load);
+['data/config.js', 'data/songs.js', 'data/cartitas.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js', 'data/frases.js'].forEach(load);
 const W = sandbox.window;
 const cfg = W.ZULY_CONFIG || {}, songs = W.ZULY_SONGS || [], letters = W.ZULY_LETTERS || [], vales = W.ZULY_VALES || [], razones = W.ZULY_RAZONES || [];
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00'));
@@ -80,6 +80,18 @@ razones.forEach((r, i) => {
   else { if (rz.has(r)) warns.push(`Razón ${i + 1}: está repetida.`); rz.add(r); }
 });
 if (!razones.length) warns.push('No hay razones en data/reasons.js (el botón «Una razón para amarte» no tendrá nada que mostrar).');
+
+// ---- saludos y frases ----
+const FR = W.ZULY_FRASES || {};
+const frSeen = new Set();
+['manana', 'tarde', 'noche'].forEach((k) => {
+  const list = FR[k];
+  if (!Array.isArray(list) || !list.length) return warns.push(`data/frases.js: la lista "${k}" está vacía o falta (ese momento del día no mostrará frase).`);
+  list.forEach((t, i) => {
+    if (typeof t !== 'string' || !t.trim()) errors.push(`Frase ${k} #${i + 1}: está vacía.`);
+    else { if (frSeen.has(t)) warns.push(`Frase ${k} #${i + 1}: está repetida.`); frSeen.add(t); if (t.length > 140) warns.push(`Frase ${k} #${i + 1}: es muy larga (${t.length} letras).`); }
+  });
+});
 
 if (missingMp3.length) {
   warns.push(`No encuentro ${missingMp3.length} mp3 en "${cfg.carpetaAudio || 'la carpeta principal'}" (si corres esto en una copia sin los mp3, es normal):`);
