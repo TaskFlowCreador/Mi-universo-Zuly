@@ -92,6 +92,7 @@
       seal.style.opacity = '0'; seal.style.pointerEvents = 'none';
       hint.style.opacity = '0';
       Z.player.audio.load();
+      if (Z.sound) Z.sound.paper();
       Z.trophies.unlockFlag('sobre');
       setTimeout(() => { go.classList.remove('hidden'); go.classList.add('flex'); }, 1300);
     });
@@ -167,6 +168,9 @@
     Z.trophies.check();
     Z.trophies.passive();
     try { Z.special.showBanner(); } catch (e) { console.error('No se pudo mostrar el aviso de fecha especial:', e); }
+    // Lo "decorativo" va aparte: si algo de esto fallara, lo principal (música, cartitas, vales) sigue funcionando
+    [['sonidos', () => Z.sound && Z.sound.init()], ['ambiente', () => Z.atmosphere && Z.atmosphere.init()], ['estrella', () => Z.wish && Z.wish.init()]]
+      .forEach(([n, f]) => { try { f(); } catch (e) { console.error('No se pudo iniciar ' + n + ':', e); } });
   }
   init();
 })(window.Z);

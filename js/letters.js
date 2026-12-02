@@ -68,6 +68,7 @@
       const state = locked ? `🔒 Se abre el ${dateLabel(l)}` : fresh ? '✦ Nueva' : wasRead ? 'Leída ✓' : 'Sin leer';
       card.innerHTML = `
         <span class="lc-emoji">${locked ? '🔒' : l.emoji}</span>
+        ${Z.reactions && Z.reactions.get(i + 1) ? `<span class="lc-react" aria-label="Tu reacción">${Z.reactions.get(i + 1)}</span>` : ''}
         <span class="lc-num">${l.grupo === 'cuando' && !locked ? 'Ábrela cuando…' : `Cartita ${i + 1}`}</span>
         <span class="lc-title">${locked ? 'Sorpresa guardada' : Z.esc(l.title)}</span>
         ${!locked && l.fecha ? `<span class="lc-date">${shortDate(l.fecha)}</span>` : ''}
@@ -105,6 +106,7 @@
         el.textContent = l.text;
       }
       el.onclick = null;
+      if (Z.reactions && current >= 0) Z.reactions.show(current);
     };
     el.onclick = finish; // tocar el texto = mostrarlo completo
     (function step() {
@@ -124,6 +126,7 @@
       return;
     }
     current = i;
+    if (Z.reactions) Z.reactions.hide();
     Z.$('note-emoji').textContent = l.headEmoji || l.emoji;
     Z.$('note-title').textContent = l.title;
     Z.$('note-sign').textContent = l.sign;
@@ -147,6 +150,7 @@
   function close() {
     if (current === -1) return;
     current = -1;
+    if (Z.reactions) Z.reactions.hide();
     modal().style.opacity = '0';
     card().style.opacity = '0';
     card().style.transform = 'scale(0.9)';

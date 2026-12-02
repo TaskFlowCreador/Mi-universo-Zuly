@@ -15,7 +15,7 @@ const load = (f) => {
 };
 
 const errors = [], warns = [], infos = [], missingMp3 = [];
-['data/config.js', 'data/songs.js', 'data/cartitas.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js', 'data/frases.js'].forEach(load);
+['data/config.js', 'data/songs.js', 'data/cartitas.js', 'data/vales.js', 'data/reasons.js', 'data/emergency.js', 'data/frases.js', 'data/deseos.js'].forEach(load);
 const W = sandbox.window;
 const cfg = W.ZULY_CONFIG || {}, songs = W.ZULY_SONGS || [], letters = W.ZULY_LETTERS || [], vales = W.ZULY_VALES || [], razones = W.ZULY_RAZONES || [];
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00'));
@@ -92,6 +92,19 @@ const frSeen = new Set();
     else { if (frSeen.has(t)) warns.push(`Frase ${k} #${i + 1}: está repetida.`); frSeen.add(t); if (t.length > 140) warns.push(`Frase ${k} #${i + 1}: es muy larga (${t.length} letras).`); }
   });
 });
+
+// ---- estrella fugaz (deseos) ----
+const deseos = W.ZULY_DESEOS || [];
+if (!deseos.length) warns.push('data/deseos.js está vacío: la estrella fugaz no aparecerá.');
+const dsSeen = new Set();
+deseos.forEach((t, i) => {
+  if (typeof t !== 'string' || !t.trim()) errors.push(`Deseo ${i + 1}: está vacío.`);
+  else { if (dsSeen.has(t)) warns.push(`Deseo ${i + 1}: está repetido.`); dsSeen.add(t); }
+});
+
+// ---- pulso del disco (data/pulse/<mp3>.json) ----
+const sinPulso = songs.filter((s) => s.file && !fs.existsSync(path.join(ROOT, 'data', 'pulse', s.file.replace(/\.[^.]+$/, '') + '.json')));
+if (sinPulso.length) infos.push(`${sinPulso.length} canción(es) sin archivo de pulso (el disco hará un latido suave y parejo): ${sinPulso.map((s) => s.file).join(', ')}. Avísale a Claude y lo genera.`);
 
 if (missingMp3.length) {
   warns.push(`No encuentro ${missingMp3.length} mp3 en "${cfg.carpetaAudio || 'la carpeta principal'}" (si corres esto en una copia sin los mp3, es normal):`);

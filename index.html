@@ -24,6 +24,10 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between text-white relative">
 
+<!-- Cielo del fondo (cambia con la hora) y decoración por fecha -->
+<div id="sky" class="sky" aria-hidden="true"><div class="sky-orb"></div><div id="sky-stars" class="sky-stars"></div></div>
+<div id="season-layer" class="season-layer" aria-hidden="true"></div>
+
 <div id="parallax-layer" class="parallax-layer" aria-hidden="true">
   <div class="p-blob p-blob-1"></div>
   <div class="p-blob p-blob-2"></div>
@@ -301,6 +305,10 @@
         <span class="text-lg">📲</span>
         <span class="text-xs font-bold tracking-wide" style="color:var(--gold-warm)">Tener la página como app</span>
       </button>
+      <button id="btn-sound" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(255,215,168,0.06);border-color:rgba(255,215,168,0.25)" aria-pressed="true">
+        <span id="sound-ico" class="text-lg">🔔</span>
+        <span id="sound-label" class="text-xs font-bold tracking-wide" style="color:var(--gold-warm)">Sonidos suaves: sí</span>
+      </button>
       <a id="btn-suggest-song" href="#" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.35)">
         <span class="text-lg">🎵</span>
         <span class="text-xs font-bold tracking-wide" style="color:#25d366">Sugiéreme una canción</span>
@@ -323,6 +331,29 @@
     <p id="note-date" class="hidden text-center text-[11px] italic mb-3 text-gray-500"></p>
     <p id="note-text" class="note-body text-sm leading-relaxed italic text-gray-700 min-h-[160px]"></p>
     <p id="note-sign" class="text-right font-script text-2xl mt-3" style="color:var(--rosa-fuchsia)"></p>
+    <div id="note-react" class="note-react hidden">
+      <p class="nr-label">¿Cómo te hizo sentir?</p>
+      <div id="nr-row" class="nr-row" role="group" aria-label="Reaccionar a la cartita"></div>
+      <a id="nr-send" class="nr-send hidden" href="#" target="_blank" rel="noopener">Contárselo a Joshua 💬</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: DESEO DE LA ESTRELLA FUGAZ ===== -->
+<div id="wish-modal" class="hidden wish-modal" role="dialog" aria-modal="true" aria-label="Un deseo">
+  <div id="wish-stage1" class="wish-stage">
+    <div class="wish-star" aria-hidden="true">🌠</div>
+    <p class="wish-big">Cierra los ojos…</p>
+    <p class="wish-small">y pide un deseo</p>
+  </div>
+  <div id="wish-stage2" class="wish-stage hidden">
+    <div class="wish-card">
+      <p class="wish-card-ico" aria-hidden="true">✨</p>
+      <p class="wish-card-title">Para tu deseo</p>
+      <p id="wish-text" class="wish-card-text"></p>
+      <a id="wish-send" class="nr-send" href="#" target="_blank" rel="noopener">Contarle a Joshua que pedí un deseo 🌠</a>
+      <button id="btn-close-wish" type="button" class="wish-close">Cerrar</button>
+    </div>
   </div>
 </div>
 
@@ -428,9 +459,11 @@
 <script src="data/emergency.js"></script>
 <script src="data/reasons.js"></script>
 <script src="data/frases.js"></script>
+<script src="data/deseos.js"></script>
 <!-- Código -->
 <script src="js/util.js"></script>
 <script src="js/effects.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/trophies.js"></script>
 <script src="js/letters.js"></script>
 <script src="js/vales.js"></script>
@@ -438,6 +471,10 @@
 <script src="js/player.js"></script>
 <script src="js/special-days.js"></script>
 <script src="js/greeting.js"></script>
+<script src="js/atmosphere.js"></script>
+<script src="js/pulse.js"></script>
+<script src="js/reactions.js"></script>
+<script src="js/wish.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>

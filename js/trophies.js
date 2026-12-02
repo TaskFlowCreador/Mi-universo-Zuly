@@ -46,6 +46,8 @@
     { key: 'emergencia', tier: 'gold', icon: '🆘', title: 'Refugio seguro', desc: 'Abriste el mensaje de emergencia', type: 'flag' },
     { key: 'sugerencia', tier: 'gold', icon: '🎤', title: 'DJ por un día', desc: 'Nos sugeriste una canción por WhatsApp', type: 'flag' },
     { key: 'prometida', tier: 'gold', icon: '💍', title: 'Mi prometida', desc: 'Leíste la primera carta de tu prometido', type: 'flag' },
+    { key: 'reaccion', tier: 'bronze', icon: '🥹', title: 'Corazón sincero', desc: 'Reaccionaste a una cartita', type: 'flag' },
+    { key: 'deseo', tier: 'silver', icon: '🌠', title: 'Pedidora de deseos', desc: 'Atrapaste una estrella fugaz y pediste un deseo', type: 'flag' },
     { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',
@@ -107,6 +109,7 @@
     requestAnimationFrame(() => banner.classList.add('show'));
     Z.fx.rain(4000);
     Z.vibrate([30, 40, 30]);
+    if (Z.sound) Z.sound.ding();
     let closed = false;
     const close = () => {
       if (closed) return; closed = true;
