@@ -299,5 +299,56 @@ Yo te lo cuento. Te pedí que te cases conmigo porque contigo me siento en casa 
 Si algún día el camino se hace difícil, estaré ahí para sostenerte, para abrazarte y mimarte. Jamás vas a estar sola, siempre siempre estaré contigo.
 
 Te amo.`
+  },
+  {
+    emoji: "🎄", title: "Nuestra última Navidad como novios", sign: "Te amo con locura 💞 Tu Joshua",
+    fecha: "2026-12-24", unlockAt: "2026-12-24",
+    text: `Mi Zuly:
+
+Esta Navidad es distinta, y lo siento desde que empezó diciembre. Es la primera como prometidos, y también la última como novios, porque la próxima, si Dios quiere, ya seremos esposos. Me da emoción y también un poquito de nostalgia, y me gusta sentir las dos cosas juntas.
+
+Me encanta pasarla contigo, en tu casa, con tu familia, con esa cena especial que hace que todo se sienta hogar. Todavía me acuerdo de todas las cenas que hemos tenido juntos, unas más mágicas, otras más llenas de amor, pero todas a tu lado, y eso es lo que tanto me gusta, porque soy feliz cuando estoy contigo.
+
+Le pido a Dios que te dé mucha salud, sabiduría, tranquilidad y paz, para que puedas lograr todas tus metas. Y te prometo algo: el próximo año habrá un regalo para ti debajo del árbol, y ya no será de tu novio, será de tu esposo.
+
+Feliz Navidad, Mi Zuly. Juntos, más allá de un por siempre siempre.`
+  },
+  {
+    emoji: "🥂", title: "Lo que se queda y lo que me llevo", sign: "Tu Joshua 💛",
+    fecha: "2026-12-24", unlockAt: "2026-12-31",
+    text: `Mi Zuly, mi prometida hermosa:
+
+Antes de que termine el año quiero hacer dos listas, como cuando uno hace maleta.
+
+En la primera va lo que quiero dejar en 2026: las peleas, las palabras duras, las tristezas, los llantos tristes y las emociones negativas. No porque no hayan pasado, sino porque ya aprendimos de ellas y no necesitamos cargarlas más.
+
+En la segunda va lo que me quiero llevar a 2027: el amor intacto, la seguridad, la felicidad, el apoyo, la compañía y el juntos, más allá de un por siempre siempre.
+
+Mi deseo para ti es que sanes el corazón. Mi deseo para los dos es que sanemos juntos y podamos disfrutar de nuestro amor, siendo de verdad un equipo, una familia de dos. También deseo que se den las cosas para que podamos estar en Chile.
+
+Sé que a ti te gustan las uvas, la ropa amarilla y la carta de año nuevo, así que esas tradiciones van. Las demás las conversamos juntos.
+
+Y te prometo algo concreto: voy a cuidarte y a llenarte de amor, y cada día voy a hacerte sentir la chica más hermosa del mundo.
+
+Te amo, Muñeca. Feliz año nuevo.`
+  },
+  {
+    emoji: "✨", title: "Nuestro 2026", sign: "Te amo con locura, mi prometida 💍 Tu Joshua",
+    fecha: "2026-12-24", unlockAt: "2026-12-31",
+    text: `Mi Zuly:
+
+Si tuviera que contar nuestro 2026, empezaría por lo que soñamos juntos.
+
+Quisimos emprender con videos de motivación para redes sociales, y quisimos juntar dinero para casarnos. Fue un año de metas y de esfuerzo, y de pensar en nuestro futuro como algo que se construye.
+
+Hubo también una parte difícil: cuando entraste al trabajo, sentí que nos alejábamos. Me dolió, y lo recuerdo con honestidad. Pero aquí seguimos, juntos, y eso dice más que cualquier otra cosa.
+
+Hubo momentos que atesoro de verdad. Cada vez que fuimos a comer el helado favorito de Mi Zuly. El día en que me dejaste amarte un poquito más y darle amor a tus manitos. Ese día me sorprendiste más de lo que crees.
+
+Y llegó el gran día, vino el 28 de noviembre, en el restaurante más bonito, con una noche de ensueño. Estabas tan hermosa. Al pedirte que te cases conmigo confieso que sentí una paz inmediata, una tranquilidad que no había sentido antes. Hubo nervios por momentos, pero seguridad en todo. Me sentí tu caballero, y tú, toda una doncella hermosa. Fue el mejor momento de mi vida, de seguro que sí. Luego llegó el día en que tu príncipe se enfrentó al dragón del cuento para pedir tu mano a tus padres, tu príncipe tan seguro que fue por todo a salvarte. Te amo.
+
+Este año aprendí a interpretarte mejor. A veces no lograba descifrarte, y todavía me queda trabajo, pero en eso estoy. Y aprendí a amarte más, que quizás es lo más importante.
+
+Eres el gran amor de mi vida, mi niña hermosa. Gracias por este año.`
   }
 ];
