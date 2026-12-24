@@ -51,6 +51,7 @@
     { key: 'resumen', tier: 'bronze', icon: '🎁', title: 'Mi año contigo', desc: 'Viste tu resumen del año hasta el final', type: 'flag' },
     { key: 'buzon', tier: 'bronze', icon: '📮', title: 'Mensaje en una botella', desc: 'Le escribiste a Joshua desde el buzón', type: 'flag' },
     { key: 'ruleta', tier: 'bronze', icon: '🎡', title: 'Aventura sorteada', desc: 'Dejaste que la ruleta decidiera nuestra cita', type: 'flag' },
+    { key: 'baraja', tier: 'bronze', icon: '🃏', title: 'Conversación sin prisa', desc: 'Voltearon 5 cartas de la baraja para conversar', type: 'flag' },
     { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',

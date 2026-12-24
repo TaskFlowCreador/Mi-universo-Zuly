@@ -16,7 +16,42 @@
     const d = Z.$('counter-days'), h = Z.$('counter-hours'), m = Z.$('counter-minutes'), s = Z.$('counter-seconds');
     const foot = Z.$('counter-foot'), nextEl = Z.$('counter-next');
     if (foot) foot.textContent = `desde el ${START.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ de (\d{4})$/, ' del $1')}, y contando...`;
-    let lastDay = -1;
+    let lastDay = -1, mode = 0;
+    const wrap = document.querySelector('.hdr-counter'), row = Z.$('counter-row'), alt = Z.$('counter-alt');
+    const altNum = Z.$('alt-num'), altLabel = Z.$('alt-label');
+    const fmt = (n) => Math.floor(n).toLocaleString('es-ES');
+    const MODES = ['anios', 'meses', 'semanas', 'horas', 'minutos', 'segundos', 'atardeceres', 'lunas', 'latidos'];
+    const calendar = () => {              // años, meses y días reales desde el 30-sep-2015
+      const n = new Date(); let y = n.getFullYear() - START.getFullYear(), m = n.getMonth() - START.getMonth(), d = n.getDate() - START.getDate();
+      if (d < 0) { m -= 1; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
+      if (m < 0) { y -= 1; m += 12; }
+      return { y, m, d };
+    };
+    const altText = (diff) => {
+      const days = diff / 86400000;
+      switch (MODES[mode - 1]) {
+        case 'anios': { const c = calendar(); return [`${c.y} años · ${c.m} ${c.m === 1 ? 'mes' : 'meses'}`, `y ${c.d} ${c.d === 1 ? 'día' : 'días'} de historia juntos`]; }
+        case 'meses': { const c = calendar(); return [fmt(c.y * 12 + c.m), 'meses juntos']; }
+        case 'semanas': return [fmt(days / 7), 'semanas juntos'];
+        case 'horas': return [fmt(diff / 3600000), 'horas juntos'];
+        case 'minutos': return [fmt(diff / 60000), 'minutos juntos'];
+        case 'segundos': return [fmt(diff / 1000), 'segundos juntos'];
+        case 'atardeceres': return [fmt(days), 'atardeceres desde que empezamos'];
+        case 'lunas': return [fmt(days / 29.53), 'ciclos de luna juntos'];
+        default: return [new Intl.NumberFormat('es', { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 0 }).format(Math.floor(diff / 60000) * 70), 'latidos de corazón (aprox.)'];
+      }
+    };
+    const cycle = () => {
+      mode = (mode + 1) % (MODES.length + 1);
+      wrap.dataset.mode = String(mode);
+      row.classList.toggle('hidden', mode !== 0);
+      alt.classList.toggle('hidden', mode === 0);
+      Z.sound && Z.sound.play('pop'); Z.vibrate && Z.vibrate(10);
+      tickCounter();
+    };
+    [row, alt].forEach((e) => { if (!e) return; e.style.cursor = 'pointer'; e.title = 'Toca para ver nuestro tiempo de otra forma';
+      e.addEventListener('click', cycle); e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); cycle(); } }); });
+    row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0'); row.setAttribute('aria-label', 'Cambiar la forma de ver nuestro tiempo');
     const tickCounter = () => {
       const diff = Math.max(0, Date.now() - START.getTime());
       const dd = Math.floor(diff / 86400000);
@@ -29,6 +64,7 @@
       h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      if (mode) { const [a, b] = altText(diff); altNum.textContent = a; altLabel.textContent = b; }
     };
     tickCounter();
     setInterval(tickCounter, 1000);

@@ -65,7 +65,8 @@
 
   <div class="hdr-counter mt-5 max-w-xs mx-auto">
     <p class="hdr-counter-title text-center text-xs sm:text-sm font-serif tracking-wide mb-2" style="color:var(--rosa-blush)">Nuestro tiempo juntos</p>
-    <div class="hdr-counter-row flex items-end justify-center gap-2 sm:gap-3">
+    <div id="counter-alt" class="cnt-alt hidden" role="button" tabindex="0" aria-label="Cambiar la forma de ver nuestro tiempo"><span id="alt-num" class="cnt-num cnt-alt-num font-bold tabular-nums bg-clip-text text-transparent" style="background-image:linear-gradient(to bottom right,var(--rosa-soft),var(--rosa-fuchsia))"></span><span id="alt-label" class="block text-[8px] sm:text-[9px] uppercase tracking-widest mt-0.5" style="color:rgba(255,174,203,0.7)"></span></div>
+    <div id="counter-row" class="hdr-counter-row flex items-end justify-center gap-2 sm:gap-3">
       <div class="text-center">
         <span id="counter-days" class="cnt-num block text-2xl sm:text-3xl font-bold tabular-nums bg-clip-text text-transparent" style="background-image:linear-gradient(to bottom right,var(--rosa-soft),var(--rosa-fuchsia))">0</span>
         <span class="block text-[8px] sm:text-[9px] uppercase tracking-widest mt-0.5" style="color:rgba(255,174,203,0.55)">días</span>
@@ -286,6 +287,7 @@
         <p class="text-xs max-w-xs mx-auto leading-relaxed" style="color:rgba(255,215,168,0.65)">Escoge el que desees y reclámalo, uno a la vez. Ahí recién se revela el mensaje.</p>
       </div>
       <button id="btn-wheel" type="button" class="wrapped-btn wheel-btn"><span class="wrapped-btn-ico" aria-hidden="true">🎡</span><span class="wrapped-btn-txt"><b>¿Qué hacemos hoy?</b><small>Gira la ruleta y que decida el destino</small></span></button>
+      <button id="btn-deck" type="button" class="wrapped-btn wheel-btn"><span class="wrapped-btn-ico" aria-hidden="true">🃏</span><span class="wrapped-btn-txt"><b>Baraja para conversar</b><small>Voltea una carta y respondan las dos</small></span></button>
       <div id="vales-list" class="vales-list"></div>
     </section>
 
@@ -387,6 +389,43 @@
       <a id="wh-send" class="nr-send" href="#" target="_blank" rel="noopener">Proponérselo a Joshua 💬</a>
     </div>
     <button id="wh-spin" type="button" class="mb-btn">🎡 Girar la ruleta</button>
+  </div>
+</div>
+
+<div id="deck-modal" class="hidden mailbox-modal" role="dialog" aria-modal="true" aria-label="Baraja para conversar">
+  <div class="mb-card dk-card-wrap">
+    <button id="btn-close-deck" type="button" class="mb-x" aria-label="Cerrar">✕</button>
+    <h3 id="dk-title" class="mb-title"></h3>
+    <p id="dk-intro" class="mb-intro"></p>
+    <div id="dk-stage" class="dk-stage">
+      <div id="dk-ghosts"><div class="dk-ghost g1"></div><div class="dk-ghost g2"></div></div>
+      <div id="dk-card" class="dk-card" role="button" tabindex="0" aria-label="Voltear la carta">
+        <div class="dk-inner">
+          <div class="dk-face dk-back"><span class="dk-heart">💗</span></div>
+          <div class="dk-face dk-front"><span id="dk-cat" class="dk-cat"></span><p id="dk-q" class="dk-q"></p></div>
+        </div>
+      </div>
+      <p id="dk-end" class="dk-end hidden">¡Terminaron la baraja! Barajamos de nuevo 🔀</p>
+    </div>
+    <p id="dk-tip" class="mb-count dk-tip">Toca la carta para voltearla</p>
+    <div id="dk-actions" class="dk-actions">
+      <a id="dk-wa" class="nr-send" href="#" target="_blank" rel="noopener">Responderle a Joshua 💬</a>
+      <button id="dk-next" type="button" class="mb-btn">Siguiente carta →</button>
+    </div>
+    <p id="dk-count" class="mb-count dk-count"></p>
+    <button id="dk-shuffle" type="button" class="wish-close">🔀 Barajar de nuevo</button>
+  </div>
+</div>
+
+<div id="newyear-modal" class="hidden newyear-modal" role="dialog" aria-modal="true" aria-label="Feliz Año Nuevo">
+  <canvas id="ny-canvas" class="ny-canvas"></canvas>
+  <div class="ny-box">
+    <p class="ny-emoji" aria-hidden="true">🎆</p>
+    <h2 id="ny-title" class="ny-title"></h2>
+    <p id="ny-apodo" class="ny-apodo"></p>
+    <p id="ny-msg" class="ny-msg"></p>
+    <p id="ny-sign" class="ny-sign"></p>
+    <button id="ny-ok" type="button" class="mb-btn"></button>
   </div>
 </div>
 
@@ -520,6 +559,8 @@
 <script src="data/wrapped.js"></script>
 <script src="data/buzon.js"></script>
 <script src="data/citas.js"></script>
+<script src="data/baraja.js"></script>
+<script src="data/nuevo.js"></script>
 <!-- Código -->
 <script src="js/util.js"></script>
 <script src="js/effects.js"></script>
@@ -537,6 +578,8 @@
 <script src="js/wrapped.js"></script>
 <script src="js/mailbox.js"></script>
 <script src="js/wheel.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/newyear.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>
