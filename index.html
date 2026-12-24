@@ -285,6 +285,7 @@
         <h3 class="font-script text-2xl mb-1" style="color:var(--gold-warm)">Nuestros vales secretos</h3>
         <p class="text-xs max-w-xs mx-auto leading-relaxed" style="color:rgba(255,215,168,0.65)">Escoge el que desees y reclámalo, uno a la vez. Ahí recién se revela el mensaje.</p>
       </div>
+      <button id="btn-wheel" type="button" class="wrapped-btn wheel-btn"><span class="wrapped-btn-ico" aria-hidden="true">🎡</span><span class="wrapped-btn-txt"><b>¿Qué hacemos hoy?</b><small>Gira la ruleta y que decida el destino</small></span></button>
       <div id="vales-list" class="vales-list"></div>
     </section>
 
@@ -309,6 +310,10 @@
       <button id="btn-sound" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(255,215,168,0.06);border-color:rgba(255,215,168,0.25)" aria-pressed="true">
         <span id="sound-ico" class="text-lg">🔔</span>
         <span id="sound-label" class="text-xs font-bold tracking-wide" style="color:var(--gold-warm)">Sonidos suaves: sí</span>
+      </button>
+      <button id="btn-mailbox" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(255,79,129,0.14);border-color:rgba(255,143,179,0.45)">
+        <span class="text-lg">💌</span>
+        <span class="text-xs font-bold tracking-wide" style="color:#ffc2d6">Buzón para Joshua</span>
       </button>
       <a id="btn-suggest-song" href="#" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl border transition-all hover:scale-[1.01] active:scale-95" style="background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.35)">
         <span class="text-lg">🎵</span>
@@ -341,6 +346,50 @@
 </div>
 
 <!-- ===== MODAL: DESEO DE LA ESTRELLA FUGAZ ===== -->
+<div id="mailbox-modal" class="hidden mailbox-modal" role="dialog" aria-modal="true" aria-label="Buzón para Joshua">
+  <div class="mb-card">
+    <button id="btn-close-mailbox" type="button" class="mb-x" aria-label="Cerrar">✕</button>
+    <div id="mb-stage1">
+      <p class="mb-ico" aria-hidden="true">💌</p>
+      <h3 id="mb-title" class="mb-title"></h3>
+      <p id="mb-intro" class="mb-intro"></p>
+      <p class="nr-label">¿Cómo te sientes hoy?</p>
+      <div id="mb-moods" class="mb-moods"></div>
+      <textarea id="mb-text" class="mb-text" rows="5" aria-label="Tu mensaje para Joshua"></textarea>
+      <p id="mb-count" class="mb-count">0 / 280</p>
+      <div id="mb-quick" class="mb-quick"></div>
+      <a id="mb-send" class="nr-send mb-send is-off" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar a Joshua por WhatsApp 💌</a>
+    </div>
+    <div id="mb-stage2" class="hidden">
+      <p class="mb-ico" aria-hidden="true">📮</p>
+      <h3 class="mb-title">Casi listo</h3>
+      <p class="mb-intro">Se abrió WhatsApp con tu mensaje. Presiona <b>enviar</b> allí para que me llegue.</p>
+      <button id="mb-done" type="button" class="mb-btn">Ya lo envié ✓</button>
+      <button id="mb-back" type="button" class="wish-close">Volver a mi mensaje</button>
+    </div>
+  </div>
+</div>
+
+<div id="wheel-modal" class="hidden mailbox-modal" role="dialog" aria-modal="true" aria-label="¿Qué hacemos hoy?">
+  <div class="mb-card wh-card">
+    <button id="btn-close-wheel" type="button" class="mb-x" aria-label="Cerrar">✕</button>
+    <h3 id="wh-title" class="mb-title"></h3>
+    <p id="wh-intro" class="mb-intro"></p>
+    <div class="wh-stage">
+      <div id="wh-pointer" class="wh-pointer" aria-hidden="true">▼</div>
+      <div id="wh-wheel" class="wh-wheel"><svg id="wh-svg" viewBox="-150 -150 300 300" aria-hidden="true"></svg></div>
+    </div>
+    <p id="wh-hint" class="mb-count wh-hint">Toca el botón para girar</p>
+    <div id="wh-result" class="wh-result hidden">
+      <p id="wh-emoji" class="wh-emoji"></p>
+      <p id="wh-idea" class="wh-idea"></p>
+      <p id="wh-detail" class="wh-detail"></p>
+      <a id="wh-send" class="nr-send" href="#" target="_blank" rel="noopener">Proponérselo a Joshua 💬</a>
+    </div>
+    <button id="wh-spin" type="button" class="mb-btn">🎡 Girar la ruleta</button>
+  </div>
+</div>
+
 <div id="wrapped-modal" class="hidden wrapped-modal" role="dialog" aria-modal="true" aria-label="Tu resumen del año">
   <div id="wr-prog" class="wr-prog" aria-hidden="true"></div>
   <button type="button" class="wr-x" data-wr-close aria-label="Cerrar resumen">✕</button>
@@ -469,6 +518,8 @@
 <script src="data/frases.js"></script>
 <script src="data/deseos.js"></script>
 <script src="data/wrapped.js"></script>
+<script src="data/buzon.js"></script>
+<script src="data/citas.js"></script>
 <!-- Código -->
 <script src="js/util.js"></script>
 <script src="js/effects.js"></script>
@@ -484,6 +535,8 @@
 <script src="js/reactions.js"></script>
 <script src="js/wish.js"></script>
 <script src="js/wrapped.js"></script>
+<script src="js/mailbox.js"></script>
+<script src="js/wheel.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>

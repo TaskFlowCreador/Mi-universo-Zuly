@@ -49,6 +49,8 @@
     { key: 'reaccion', tier: 'bronze', icon: '🥹', title: 'Corazón sincero', desc: 'Reaccionaste a una cartita', type: 'flag' },
     { key: 'deseo', tier: 'silver', icon: '🌠', title: 'Pedidora de deseos', desc: 'Atrapaste una estrella fugaz y pediste un deseo', type: 'flag' },
     { key: 'resumen', tier: 'bronze', icon: '🎁', title: 'Mi año contigo', desc: 'Viste tu resumen del año hasta el final', type: 'flag' },
+    { key: 'buzon', tier: 'bronze', icon: '📮', title: 'Mensaje en una botella', desc: 'Le escribiste a Joshua desde el buzón', type: 'flag' },
+    { key: 'ruleta', tier: 'bronze', icon: '🎡', title: 'Aventura sorteada', desc: 'Dejaste que la ruleta decidiera nuestra cita', type: 'flag' },
     { key: 'razones_todas', tier: 'gold', icon: '💘', title: 'Todas mis razones', desc: 'Descubriste todas las razones para amarte', type: 'count', set: 'reasons', threshold: 'todas' }
   ];
   const PLATINUM = { key: 'platino', tier: 'platinum', icon: '💎', title: 'Nuestro universo completo',
